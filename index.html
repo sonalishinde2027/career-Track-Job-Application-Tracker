@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CareerTrack helps you organize and track your job applications." />
+  <title>CareerTrack | Job Application Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">C</span> CareerTrack</a>
+    <span class="tagline">Your job search, organized.</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">CAREER DASHBOARD</p>
+        <h1>Keep your career moving.</h1>
+        <p class="subtext">Track applications, follow-ups, and interview progress in one place.</p>
+      </div>
+      <button class="primary-btn" id="openFormBtn">＋ Add application</button>
+    </section>
+
+    <section class="stats" aria-label="Application summary">
+      <article class="stat-card"><span>Total applications</span><strong id="totalCount">0</strong></article>
+      <article class="stat-card"><span>Interviews</span><strong id="interviewCount">0</strong></article>
+      <article class="stat-card"><span>Offers</span><strong id="offerCount">0</strong></article>
+      <article class="stat-card"><span>Pending</span><strong id="pendingCount">0</strong></article>
+    </section>
+
+    <section class="toolbar">
+      <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search company or role..." /></label>
+      <select id="statusFilter" aria-label="Filter by status">
+        <option value="All">All statuses</option>
+        <option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option>
+      </select>
+      <select id="sortSelect" aria-label="Sort applications">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="company">Company A–Z</option>
+      </select>
+    </section>
+
+    <section class="applications-section">
+      <div class="section-heading"><h2>Your applications</h2><span id="resultCount">0 records</span></div>
+      <div id="applicationList" class="application-list"></div>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">↗</div>
+        <h3>No applications yet</h3>
+        <p>Add your first job application to start tracking your progress.</p>
+        <button class="secondary-btn" id="emptyAddBtn">Add your first application</button>
+      </div>
+    </section>
+    <p class="privacy-note">Your data is saved in this browser using local storage. It stays on this device.</p>
+  </main>
+
+  <dialog id="applicationDialog">
+    <form id="applicationForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">NEW RECORD</p><h2>Add application</h2></div><button type="button" class="close-btn" id="closeFormBtn" aria-label="Close">×</button></div>
+      <label>Company name <input name="company" required maxlength="60" placeholder="e.g. Capgemini" /></label>
+      <label>Job role <input name="role" required maxlength="60" placeholder="e.g. Frontend Developer" /></label>
+      <div class="form-row">
+        <label>Application date <input name="date" type="date" required /></label>
+        <label>Status <select name="status"><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option></select></label>
+      </div>
+      <label>Job link (optional) <input name="link" type="url" placeholder="https://..." /></label>
+      <label>Notes (optional) <textarea name="notes" rows="3" maxlength="300" placeholder="Recruiter contact, next steps, or reminders..."></textarea></label>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelBtn">Cancel</button><button type="submit" class="primary-btn">Save application</button></div>
+    </form>
+  </dialog>
+  <footer>Built with HTML, CSS and JavaScript · CareerTrack</footer>
+  <script src="script.js"></script>
+</body>
+</html>
